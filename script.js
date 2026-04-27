@@ -50,7 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Intersection Observer for Fade-In Animation
     const faders = document.querySelectorAll('.section, .project-card, .edu-item, .job');
-    
+
     // Add fade-in class initially
     faders.forEach(fader => {
         fader.classList.add('fade-in');
@@ -61,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
         rootMargin: "0px 0px -100px 0px"
     };
 
-    const appearOnScroll = new IntersectionObserver(function(entries, observer) {
+    const appearOnScroll = new IntersectionObserver(function (entries, observer) {
         entries.forEach(entry => {
             if (!entry.isIntersecting) {
                 return;
@@ -78,15 +78,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Typing Effect for Headline
     const typeTextSpan = document.getElementById('typing-text');
-    if(typeTextSpan) {
-        const textArray = ["Azure Cloud", "Python Backend", "FastAPI Systems", "Django Apps"];
+    if (typeTextSpan) {
+        const textArray = ["Apps on Cloud", "Python Backend", "FastAPI Systems", "Django Apps"];
         let textIndex = 0;
         let charIndex = 0;
         let isDeleting = false;
 
         function type() {
             const currentText = textArray[textIndex];
-            
+
             if (isDeleting) {
                 typeTextSpan.textContent = currentText.substring(0, charIndex - 1);
                 charIndex--;
@@ -120,18 +120,18 @@ document.addEventListener('DOMContentLoaded', () => {
         cubeContainer.addEventListener('mousemove', (e) => {
             // Stop the continuous CSS animation
             cube.style.animation = 'none';
-            
+
             const rect = cubeContainer.getBoundingClientRect();
-            
+
             // Calculate mouse position relative to the center of the container
             const x = e.clientX - rect.left - (rect.width / 2);
             const y = e.clientY - rect.top - (rect.height / 2);
-            
+
             // Map the position to rotation degrees (max 180 degrees spin)
             // Moving mouse Right/Left spins Y axis. Moving mouse Up/Down spins X axis.
             const rotateX = -(y / (rect.height / 2)) * 180;
             const rotateY = (x / (rect.width / 2)) * 180;
-            
+
             cube.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
         });
 
